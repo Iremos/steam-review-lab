@@ -1,0 +1,16 @@
+# 리뷰 원본·작업 파일: 작성자 SteamID와 리뷰 원문이 들어 있으므로 절대 커밋하지 않는다
+data/
+*.jsonl
+*.state.json
+collector.log
+tagged_all.json
+sample.json
+
+# 환경
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
