@@ -1,0 +1,103 @@
+# 라이브 서비스 운영 결정 평가: 왕좌의 게임: 킹스로드
+# 질문: 서구 출시 → 아시아 재설계 → 글로벌 통합으로 이어진 운영 결정은 유저에게 어떤 반응을 남겼나?
+#       IP 팬덤이 원한 게임과 실제 게임은 어디서 어긋났고, 무엇을 고치면 되나?
+project: kingsroad_liveops
+title: 킹스로드 라이브 운영 결정 평가
+
+paths:
+  raw: data/kingsroad_liveops/raw
+
+# 무료 게임은 purchase_type: all 필수 (기본값이면 0건)
+games:
+  - {appid: 3183280, slug: kingsroad_2025, name: "Game of Thrones: Kingsroad (서구판, 판매 종료)", purchase_type: all}
+  - {appid: 4214820, slug: kingsroad_2026, name: "Game of Thrones: Kingsroad (2026)", purchase_type: all}
+  - {appid: 3564740, slug: wwm_en_ko, name: "Where Winds Meet (연운) — 비교군", role: comparison,
+     purchase_type: all, languages: [english, koreana]}
+
+# 운영 결정 타임라인 (한국 시간 기준 날짜). 출처는 projects/kingsroad_liveops/README.md
+decisions:
+  - {date: 2025-03-26, name: 유료 얼리 액세스 (파운더스 팩 25~90달러), games: [kingsroad_2025]}
+  - {date: 2025-05-21, name: 서구 무료 정식 출시, games: [kingsroad_2025]}
+  - {date: 2026-05-14, name: 아시아판 PC 선출시 (장비 가챠 제거·BM 재설계), games: [kingsroad_2026]}
+  - {date: 2026-05-21, name: 모바일 출시, games: [kingsroad_2026]}
+  - {date: 2026-05-28, name: 경험치 팩 무료 전환 발표 (첫 개발자 라이브), games: [kingsroad_2026]}
+  - {date: 2026-06-10, name: 첫 대규모 업데이트, games: [kingsroad_2026]}
+  - {date: 2026-10-13, name: 글로벌 콘텐츠 통합 서버, games: [kingsroad_2026, kingsroad_2025]}
+  - {date: 2025-11-14, name: 연운 글로벌 출시, games: [wwm_en_ko]}
+
+pairs:
+  - {a: kingsroad_2025, b: kingsroad_2026, note: 서구판 → 2026년판으로 넘어온 유저 (재설계 효과)}
+  - {a: kingsroad_2025, b: wwm_en_ko,      note: 킹스로드 → 연운}
+  - {a: wwm_en_ko,      b: kingsroad_2026, note: 연운 → 킹스로드 2026}
+
+profile:
+  lang_groups: {english: 영어, koreana: 한국어, tchinese: 중국어 번체, schinese: 중국어 간체,
+                japanese: 일본어, _other: 기타}
+  playtime_bins_h: [2, 10, 50]
+  active_days: 30
+
+sampling:
+  seed: 42
+  min_len: 40
+  balance: none          # 실제 언어 분포대로 (언어권 비교는 프로파일 전수 데이터로)
+  pilot_n: 200
+  verify_n: 150
+  chunks: 6
+  groups:
+    - {name: kr25_ea_neg,   label: "서구판 얼리 액세스 비추",   game: kingsroad_2025, voted_up: false, date_from: 2025-03-26, date_to: 2025-05-20, n: 150}
+    - {name: kr25_ea_pos,   label: "서구판 얼리 액세스 추천",   game: kingsroad_2025, voted_up: true,  date_from: 2025-03-26, date_to: 2025-05-20, n: 100}
+    - {name: kr25_f2p_neg,  label: "서구판 무료 출시 후 비추",  game: kingsroad_2025, voted_up: false, date_from: 2025-05-21, n: 150}
+    - {name: kr25_f2p_pos,  label: "서구판 무료 출시 후 추천",  game: kingsroad_2025, voted_up: true,  date_from: 2025-05-21, n: 100}
+    - {name: kr26_asia_neg, label: "2026 아시아 출시 직후 비추", game: kingsroad_2026, voted_up: false, date_from: 2026-05-14, date_to: 2026-06-30, n: 150}
+    - {name: kr26_asia_pos, label: "2026 아시아 출시 직후 추천", game: kingsroad_2026, voted_up: true,  date_from: 2026-05-14, date_to: 2026-06-30, n: 100}
+    - {name: kr26_live_neg, label: "2026 라이브 중기 비추",      game: kingsroad_2026, voted_up: false, date_from: 2026-07-01, date_to: 2026-10-12, n: 100}
+    - {name: kr26_live_pos, label: "2026 라이브 중기 추천",      game: kingsroad_2026, voted_up: true,  date_from: 2026-07-01, date_to: 2026-10-12, n: 50}
+    - {name: kr26_glob_neg, label: "글로벌 통합 후 비추",        game: kingsroad_2026, voted_up: false, date_from: 2026-10-13, n: 150}
+    - {name: kr26_glob_pos, label: "글로벌 통합 후 추천",        game: kingsroad_2026, voted_up: true,  date_from: 2026-10-13, n: 100}
+    - {name: wwm_launch_neg, label: "연운 출시 첫 달 비추",      game: wwm_en_ko, voted_up: false, date_from: 2025-11-14, date_to: 2025-12-14, n: 100}
+    - {name: wwm_launch_pos, label: "연운 출시 첫 달 추천",      game: wwm_en_ko, voted_up: true,  date_from: 2025-11-14, date_to: 2025-12-14, n: 100}
+    - {name: wwm_later_neg,  label: "연운 2026 비추",            game: wwm_en_ko, voted_up: false, date_from: 2026-03-01, n: 100}
+    - {name: wwm_later_pos,  label: "연운 2026 추천",            game: wwm_en_ko, voted_up: true,  date_from: 2026-03-01, n: 100}
+    - {name: mover_kr,       label: "이동 유저 서구판→2026년판",  type: movers, pair: {a: kingsroad_2025, b: kingsroad_2026}, n: 60}
+
+tagging:
+  codebook: codebooks/kingsroad_v1.md
+  codes:
+    - {code: GA, name: 확률형 과금·P2W}
+    - {code: CV, name: 편의 과금}
+    - {code: DP, name: 이중 과금·가격 정책}
+    - {code: GW, name: 성장 벽·행동력·반복}
+    - {code: EG, name: 엔드게임·콘텐츠 볼륨}
+    - {code: CL, name: 클래스·빌드}
+    - {code: CB, name: 전투·조작}
+    - {code: IP, name: IP 충실도·세계관}
+    - {code: ST, name: 스토리·퀘스트·연출}
+    - {code: OW, name: 오픈월드·탐험 구조}
+    - {code: MP, name: 멀티·협동}
+    - {code: TE, name: 최적화·버그·서버}
+    - {code: UI, name: UI·온보딩}
+    - {code: LO, name: 현지화}
+    - {code: PL, name: 플랫폼·런처}
+    - {code: DT, name: 운영 신뢰·소통}
+  flags:
+    - {key: mob,     format: "`mob`",          meaning: "\"모바일 게임 같다\", \"모바일 이식\" 인식"}
+    - {key: ea,      format: "`ea`",           meaning: 얼리 액세스 유료 팩 구매자임을 밝히거나 그 경험을 말함}
+    - {key: prem,    format: "`prem`",         meaning: "\"차라리 유료로 팔아라\", \"바이투플레이였으면\" 등 프리미엄 선호"}
+    - {key: comp,    format: "`comp=이름`",    meaning: 다른 게임을 비교 대상으로 언급 (위쳐, 원신, 연운 등)}
+    - {key: fan,     format: "`fan`",          meaning: 원작(드라마·소설) 팬임을 밝힘}
+    - {key: mig,     format: "`mig`",          meaning: 서버 통합·계정 이관·이전 버전 진행도에 관한 내용}
+    - {key: generic, format: "`generic`",      meaning: 구체적 근거 없는 칭찬·비난뿐. 카테고리는 비운다}
+  examples: |
+    ```
+    3|GA-,CV-|mob
+    7|ST+,IP+,GW-|fan
+    12|DP-|ea;prem
+    19||generic
+    25|CB+,EG-|comp=Where Winds Meet
+    ```
+    - 3: "Pay-to-win gacha everywhere, even fast travel costs money. Feels like a mobile port" → 확률형 과금-, 편의 과금-, 모바일 인식
+    - 12: "Paid for the founder's pack and still get hit with paywalls. Just sell me the game" → 이중 과금-, 얼리 액세스 구매자, 프리미엄 선호
+
+events:
+  window_days: 14
+  min_n: 30

@@ -1,0 +1,100 @@
+# 역사 전략 게임 시장 분석: 문명·삼국지·토탈워 리뷰 42만 건
+# 질문: 대형 시리즈가 버티는 역사 전략 PC 시장에 신작이 들어갈 빈자리가 있는가?
+project: strategy_rtk_civ
+title: 역사 전략 게임 시장의 빈자리
+
+# 원본을 다른 곳에 두었다면 여기서 지정 (예: "G:/Strategy/steam_reviews")
+paths:
+  raw: data/strategy_rtk_civ/raw
+
+# 유료 게임: purchase_type 생략(API 기본 = 스팀 구매자만). 원 분석과 같은 기준.
+games:
+  - {appid: 1295660, slug: civ7,          name: "Sid Meier's Civilization VII"}
+  - {appid: 289070,  slug: civ6,          name: "Sid Meier's Civilization VI", role: comparison}
+  - {appid: 872410,  slug: rtk14,         name: "Romance of the Three Kingdoms XIV"}
+  - {appid: 2288150, slug: rtk8_remake,   name: "Romance of the Three Kingdoms 8 Remake"}
+  - {appid: 779340,  slug: tw_3k,         name: "Total War: THREE KINGDOMS"}
+  - {appid: 3020510, slug: heroes_vow_3k, name: "英雄立志传: 三国志 (Heroes' Vow)"}
+
+# 이 분석은 결정 타임라인 대신 표본 그룹의 기간으로 사건(출시 첫 달, 리뷰 폭탄)을 다뤘다
+decisions: []
+
+# 교차 리뷰어: (원래 게임 → 대안 게임)
+pairs:
+  - {a: rtk14,       b: tw_3k}
+  - {a: rtk14,       b: heroes_vow_3k}
+  - {a: rtk14,       b: rtk8_remake}
+  - {a: rtk8_remake, b: heroes_vow_3k}
+  - {a: rtk8_remake, b: tw_3k}
+  - {a: tw_3k,       b: heroes_vow_3k}
+  - {a: civ6,        b: civ7, note: 대조군 — 같은 프랜차이즈 신작}
+  - {a: civ7,        b: tw_3k}
+  - {a: civ7,        b: heroes_vow_3k}
+
+profile:
+  lang_groups: [english, schinese, tchinese, japanese, koreana, russian]
+  playtime_bins_h: [10, 100]
+  active_days: 30
+
+sampling:
+  seed: 42
+  min_len: 40
+  languages: [english, schinese, tchinese, koreana, japanese]
+  pilot_n: 218
+  verify_n: 200
+  chunks: 8
+  groups:
+    - {name: civ7_neg_launch, label: "문명7 비추(출시 첫 달)", game: civ7, voted_up: false, date_from: 2025-02-01, date_to: 2025-03-31, n: 250}
+    - {name: civ7_neg_2026,   label: "문명7 비추(2026)",      game: civ7, voted_up: false, date_from: 2026-01-01, n: 250}
+    - {name: civ6_pos,        label: "문명6 추천",            game: civ6, voted_up: true,  n: 250}
+    - {name: civ6_neg,        label: "문명6 비추(약관 폭탄 제외)", game: civ6, voted_up: false, exclude_from: 2025-06-01, exclude_to: 2025-06-30, n: 100}
+    - {name: rtk14_neg,       label: "삼국지14 비추",         game: rtk14, voted_up: false, n: 250}
+    - {name: rtk8r_neg,       label: "삼국지8R 비추",         game: rtk8_remake, voted_up: false, n: 250}
+    - {name: hv_pos,          label: "영웅입지전 추천",       game: heroes_vow_3k, voted_up: true,  n: 300}
+    - {name: hv_neg,          label: "영웅입지전 비추",       game: heroes_vow_3k, voted_up: false, n: 300}
+    - {name: tw3k_pos,        label: "토탈워삼국 추천",       game: tw_3k, voted_up: true,  n: 250}
+    - {name: tw3k_neg,        label: "토탈워삼국 비추(평시)", game: tw_3k, voted_up: false, exclude_from: 2021-05-01, exclude_to: 2021-06-30, n: 250}
+    - {name: tw3k_bomb,       label: "토탈워삼국 지원종료기 비추", game: tw_3k, voted_up: false, date_from: 2021-05-01, date_to: 2021-06-30, n: 100}
+    - {name: mover_rtk8r,     label: "이동 유저 삼국지8R→영웅입지전", type: movers, pair: {a: rtk8_remake, b: heroes_vow_3k}, n: 64}
+    - {name: mover_rtk14,     label: "이동 유저 삼국지14→영웅입지전", type: movers, pair: {a: rtk14, b: heroes_vow_3k}, n: 64}
+
+tagging:
+  codebook: codebooks/strategy_v2.md
+  codes:
+    - {code: SD, name: 전략 깊이}
+    - {code: RF, name: 역할 자유도}
+    - {code: GS, name: 진행 구조}
+    - {code: AI, name: AI·난이도}
+    - {code: CB, name: 전투}
+    - {code: CR, name: 콘텐츠·리플레이}
+    - {code: HI, name: 역사·IP}
+    - {code: MP, name: 멀티}
+    - {code: UI, name: UI·온보딩}
+    - {code: AR, name: 아트}
+    - {code: TE, name: 버그·최적화}
+    - {code: LO, name: 현지화}
+    - {code: PR, name: 가격}
+    - {code: MO, name: DLC·수익화}
+    - {code: DT, name: 개발사 신뢰}
+  flags:
+    - {key: cp,      format: "`cp:w` / `cp:b` (+ `=전작명`)", meaning: 같은 시리즈 전작이 낫다(w) / 이번 작이 낫다(b)}
+    - {key: ch,      format: "`ch:bp` / `ch:qs` / `ch:sc`",   meaning: 전작으로 돌아감 / 시리즈 더 안 삼 / 경쟁작으로 감}
+    - {key: comp,    format: "`comp=이름`",                   meaning: 다른 회사 게임을 비교 대상으로 언급}
+    - {key: ds,      format: "`ds`",                          meaning: "국산 응원 정서 (\"국산이 코에이를 넘어라\")"}
+    - {key: ot,      format: "`ot`",                          meaning: 게임 밖 사건(지원 종료, 약관 변경) 항의가 주된 내용}
+    - {key: generic, format: "`generic`",                     meaning: 구체적 근거 없는 칭찬·비난뿐. 카테고리는 비운다}
+  examples: |
+    ```
+    0|TE-|
+    4|CR-,PR-,SD-|cp:w=三国志11;ch:bp
+    5|DT-|ot
+    22||generic
+    29|LO-,PR+|comp=ROTK
+    36|CB+,CB-,SD-,HI-,CR-,RF+|
+    ```
+    - 4: "东西太少，不值这个价，为啥不去玩三国志11？" → 콘텐츠-, 가격-, 전략 깊이-, 전작이 나음, 전작 복귀
+    - 36: 일기토·설전은 좋은데 군단전 별로, 내정 엉망 → 같은 카테고리 +/- 동시
+
+events:
+  window_days: 14
+  min_n: 30
